@@ -1,0 +1,12 @@
+{% extends 'courses/base.html' %}
+{% block content %}
+<h2>Lessons</h2>
+<ul class="list-group">
+    {% for lesson in lessons %}
+    <li class="list-group-item">
+        <strong>{{ lesson.title }}</strong> (Course: {{ lesson.course.title }})
+        <p>{{ lesson.content }}</p>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,29 @@
+(venv) PS D:\python\Django\Day_6\couse_management> python manage.py shell           
+9 objects imported automatically (use -v 2 for details).
+
+Python 3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+(InteractiveConsole)
+>>> from courses.models import Teacher, Course, Lesson
+>>> teacher = Teacher.objects.create(name="Dr. Dharun")
+>>> course1 = Course.objects.create(title="Python Basics", description="Learn Python from scratch")
+>>> course2 = Course.objects.create(title="Django Framework", description="Build web apps with Django")
+>>> teacher.courses.add(course1, course2)
+>>> Lesson.objects.create(title="Intro to Python", content="Variables, Data types", course=course1)
+<Lesson: Intro to Python>
+>>> Lesson.objects.create(title="Control Structures", content="if, loops", course=course1)
+<Lesson: Control Structures>
+>>> Lesson.objects.create(title="Django Setup", content="Installation and configuration", course=course2)
+<Lesson: Django Setup>
+>>> Lesson.objects.create(title="Models and ORM", content="Understanding models", course=course2)
+<Lesson: Models and ORM>
+>>> teacher.courses.all()
+<QuerySet [<Course: Python Basics>, <Course: Django Framework>]>
+>>> course1.lessons.all()
+<QuerySet [<Lesson: Intro to Python>, <Lesson: Control Structures>]>
+>>> lesson = Lesson.objects.first()
+>>> lesson.course.title
+'Python Basics'
+>>> exit()
+now exiting InteractiveConsole...
+(venv) PS D:\python\Django\Day_6\couse_management> 

@@ -1,0 +1,15 @@
+{% extends 'courses/base.html' %}
+{% block content %}
+<h2>Teachers</h2>
+<ul class="list-group">
+    {% for teacher in teachers %}
+    <li class="list-group-item">
+        <strong>{{ teacher.name }}</strong>
+        <br>Courses: 
+        {% for course in teacher.courses.all %}
+            {{ course.title }}{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
